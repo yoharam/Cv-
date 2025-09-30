@@ -1,210 +1,769 @@
----
-import astroLogo from '../assets/astro.svg';
-import background from '../assets/background.svg';
----
-
-<div id="container">
-	<img id="background" src={background.src} alt="" fetchpriority="high" />
-	<main>
-		<section id="hero">
-			<a href="https://astro.build"
-				><img src={astroLogo.src} width="115" height="48" alt="Astro Homepage" /></a
-			>
-			<h1>
-				To get started, open the <code><pre>src/pages</pre></code> directory in your project.
-			</h1>
-			<section id="links">
-				<a class="button" href="https://docs.astro.build">Read our docs</a>
-				<a href="https://astro.build/chat"
-					>Join our Discord <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36"
-						><path
-							fill="currentColor"
-							d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"
-						></path></svg
-					>
-				</a>
-			</section>
-		</section>
-	</main>
-
-	<a href="https://astro.build/blog/astro-5/" id="news" class="box">
-		<svg width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg"
-			><path
-				d="M24.667 12c1.333 1.414 2 3.192 2 5.334 0 4.62-4.934 5.7-7.334 12C18.444 28.567 18 27.456 18 26c0-4.642 6.667-7.053 6.667-14Zm-5.334-5.333c1.6 1.65 2.4 3.43 2.4 5.333 0 6.602-8.06 7.59-6.4 17.334C13.111 27.787 12 25.564 12 22.666c0-4.434 7.333-8 7.333-16Zm-6-5.333C15.111 3.555 16 5.556 16 7.333c0 8.333-11.333 10.962-5.333 22-3.488-.774-6-4-6-8 0-8.667 8.666-10 8.666-20Z"
-				fill="#111827"></path></svg
-		>
-		<h2>What's New in Astro 5.0?</h2>
-		<p>
-			From content layers to server islands, click to learn more about the new features and
-			improvements in Astro 5.0
-		</p>
-	</a>
-</div>
-
-<style>
-	#background {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
-	}
-
-	#container {
-		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
-		height: 100%;
-	}
-
-	main {
-		height: 100%;
-		display: flex;
-		justify-content: center;
-	}
-
-	#hero {
-		display: flex;
-		align-items: start;
-		flex-direction: column;
-		justify-content: center;
-		padding: 16px;
-	}
-
-	h1 {
-		font-size: 22px;
-		margin-top: 0.25em;
-	}
-
-	#links {
-		display: flex;
-		gap: 16px;
-	}
-
-	#links a {
-		display: flex;
-		align-items: center;
-		padding: 10px 12px;
-		color: #111827;
-		text-decoration: none;
-		transition: color 0.2s;
-	}
-
-	#links a:hover {
-		color: rgb(78, 80, 86);
-	}
-
-	#links a svg {
-		height: 1em;
-		margin-left: 8px;
-	}
-
-	#links a.button {
-		color: white;
-		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
-		box-shadow:
-			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
-		border-radius: 10px;
-	}
-
-	#links a.button:hover {
-		color: rgb(230, 230, 230);
-		box-shadow: none;
-	}
-
-	pre {
-		font-family:
-			ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono',
-			monospace;
-		font-weight: normal;
-		background: linear-gradient(14deg, #d83333 0%, #f041ff 100%);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
-		margin: 0;
-	}
-
-	h2 {
-		margin: 0 0 1em;
-		font-weight: normal;
-		color: #111827;
-		font-size: 20px;
-	}
-
-	p {
-		color: #4b5563;
-		font-size: 16px;
-		line-height: 24px;
-		letter-spacing: -0.006em;
-		margin: 0;
-	}
-
-	code {
-		display: inline-block;
-		background:
-			linear-gradient(66.77deg, #f3cddd 0%, #f5cee7 100%) padding-box,
-			linear-gradient(155deg, #d83333 0%, #f041ff 18%, #f5cee7 45%) border-box;
-		border-radius: 8px;
-		border: 1px solid transparent;
-		padding: 6px 8px;
-	}
-
-	.box {
-		padding: 16px;
-		background: rgba(255, 255, 255, 1);
-		border-radius: 16px;
-		border: 1px solid white;
-	}
-
-	#news {
-		position: absolute;
-		bottom: 16px;
-		right: 16px;
-		max-width: 300px;
-		text-decoration: none;
-		transition: background 0.2s;
-		backdrop-filter: blur(50px);
-	}
-
-	#news:hover {
-		background: rgba(255, 255, 255, 0.55);
-	}
-
-	@media screen and (max-height: 368px) {
-		#news {
-			display: none;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		#container {
-			display: flex;
-			flex-direction: column;
-		}
-
-		#hero {
-			display: block;
-			padding-top: 10%;
-		}
-
-		#links {
-			flex-wrap: wrap;
-		}
-
-		#links a.button {
-			padding: 14px 18px;
-		}
-
-		#news {
-			right: 16px;
-			left: 16px;
-			bottom: 2.5rem;
-			max-width: 100%;
-		}
-
-		h1 {
-			line-height: 1.5;
-		}
-	}
-</style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaid Yoharam González Báez - CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        :root {
+            --vintage-cream: #F4ECD8;
+            --vintage-paper: #E8DCC4;
+            --vintage-brown: #5D4E37;
+            --vintage-dark: #3E2723;
+            --vintage-gold: #D4AF37;
+            --vintage-red: #8B4513;
+            --vintage-ink: #2C2416;
+            --sepia-tone: rgba(112, 66, 20, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #C9B896, #E8DCC4);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--vintage-ink);
+            line-height: 1.8;
+            padding: 40px 20px;
+            max-width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        body > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cv-container {
+            background-color: var(--vintage-paper);
+            padding: 50px 40px;
+            box-shadow: 
+                0 0 0 1px rgba(0,0,0,0.1),
+                0 0 0 8px var(--vintage-cream),
+                0 0 0 10px var(--vintage-brown),
+                0 20px 40px rgba(0,0,0,0.3),
+                inset 0 0 100px var(--sepia-tone);
+            border: 3px double var(--vintage-brown);
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark) 100%);
+            color: var(--vintage-cream);
+            padding: 40px 30px;
+            text-align: center;
+            border: 5px solid var(--vintage-gold);
+            border-radius: 3px;
+            position: relative;
+            box-shadow: 
+                inset 0 0 50px rgba(0,0,0,0.3),
+                0 5px 15px rgba(0,0,0,0.4);
+            margin-bottom: 40px;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--vintage-gold);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 6px solid var(--vintage-gold);
+            margin-right: 30px;
+            background: radial-gradient(circle, var(--vintage-cream), var(--vintage-paper));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            color: var(--vintage-brown);
+            box-shadow: 
+                0 0 0 3px var(--vintage-dark),
+                0 10px 20px rgba(0,0,0,0.5);
+        }
+        
+        .header-text {
+            text-align: left;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+            color: var(--vintage-gold);
+        }
+        
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--vintage-cream);
+            font-style: italic;
+            font-weight: normal;
+        }
+        
+        .subtitle {
+            color: var(--vintage-cream);
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Secciones */
+        section {
+            margin: 35px 0;
+            padding: 30px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+            border: 2px solid var(--vintage-brown);
+            border-left: 8px solid var(--vintage-gold);
+            box-shadow: 
+                0 3px 10px rgba(0,0,0,0.2),
+                inset 0 0 30px rgba(112, 66, 20, 0.1);
+            position: relative;
+        }
+        
+        section::before {
+            content: '✦';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 30px;
+            color: var(--vintage-gold);
+            background: var(--vintage-paper);
+            padding: 0 10px;
+        }
+        
+        h3 {
+            color: var(--vintage-dark);
+            border-bottom: 3px double var(--vintage-brown);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        h3 i {
+            color: var(--vintage-gold);
+            margin-right: 10px;
+        }
+        
+        h4 {
+            color: var(--vintage-brown);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-family: 'Georgia', serif;
+        }
+        
+        /* Terminal style */
+        .terminal {
+            background: linear-gradient(135deg, var(--vintage-ink) 0%, #1a1410 100%);
+            color: var(--vintage-cream);
+            padding: 25px;
+            border-radius: 3px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: 
+                inset 0 0 20px rgba(0,0,0,0.8),
+                0 5px 15px rgba(0,0,0,0.4);
+            border: 3px solid var(--vintage-brown);
+            position: relative;
+        }
+        
+        .terminal::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+        
+        .terminal .prompt {
+            color: var(--vintage-gold);
+            font-weight: bold;
+        }
+        
+        .terminal .command {
+            color: var(--vintage-cream);
+        }
+        
+        .terminal .output {
+            color: #C9B896;
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .terminal .output div {
+            margin: 8px 0;
+        }
+        
+        /* Habilidades */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .skill-category {
+            background: rgba(255,255,255,0.3);
+            padding: 20px;
+            border: 2px solid var(--vintage-brown);
+            border-radius: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .skill-category h4 {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--vintage-gold);
+        }
+        
+        .skill-item {
+            margin-bottom: 15px;
+        }
+        
+        .skill-item > div:first-child {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--vintage-brown);
+        }
+        
+        .skill-bar {
+            height: 12px;
+            background: rgba(93, 78, 55, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid var(--vintage-brown);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .skill-level {
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--vintage-gold),
+                var(--vintage-gold) 10px,
+                var(--vintage-brown) 10px,
+                var(--vintage-brown) 20px
+            );
+            transition: width 1s ease;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Experiencia y Educación */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            border-left: 3px solid var(--vintage-gold);
+        }
+        
+        .timeline-item {
+            margin-bottom: 35px;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '●';
+            position: absolute;
+            left: -47px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            color: var(--vintage-gold);
+            font-size: 24px;
+            background: var(--vintage-paper);
+            border-radius: 50%;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--vintage-brown);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: var(--vintage-gold);
+            padding: 5px 15px;
+            border-radius: 3px;
+            color: var(--vintage-ink);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .timeline-item p {
+            color: var(--vintage-brown);
+            font-style: italic;
+            margin: 8px 0;
+        }
+        
+        .timeline-item ul {
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+        
+        .timeline-item li {
+            margin: 6px 0;
+            color: var(--vintage-ink);
+        }
+        
+        /* Botón de descarga */
+        .download-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark) 100%);
+            color: var(--vintage-gold);
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 5px 15px rgba(0,0,0,0.3),
+                inset 0 0 0 2px var(--vintage-gold);
+            border: 3px solid var(--vintage-brown);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.4),
+                inset 0 0 0 2px var(--vintage-gold);
+            background: linear-gradient(135deg, var(--vintage-dark) 0%, var(--vintage-brown) 100%);
+        }
+        
+        .download-btn i {
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark) 100%);
+            color: var(--vintage-cream);
+            margin-top: 50px;
+            border: 5px solid var(--vintage-gold);
+            border-radius: 3px;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.3),
+                0 5px 15px rgba(0,0,0,0.4);
+        }
+        
+        footer h3 {
+            color: var(--vintage-gold);
+            border-bottom-color: var(--vintage-gold);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 20px;
+            border-radius: 3px;
+            border: 1px solid var(--vintage-gold);
+        }
+        
+        .contact-item i {
+            color: var(--vintage-gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Ornamentos decorativos */
+        .ornament {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--vintage-gold);
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .cv-container {
+                padding: 30px 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 25px;
+            }
+            
+            .header-text {
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animación de fade-in */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        section {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <header>
+            <div class="header-content">
+                <div class="profile-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-text">
+                    <h1>Zaid Yoharam González Báez</h1>
+                    <h2>Ingeniero en Sistemas Computacionales</h2>
+                    <p class="subtitle">Desarrollador creativo apasionado por Python, Django y Flet</p>
+                </div>
+            </div>
+        </header>
+        
+        <section id="about">
+            <h3><i class="fas fa-user"></i> Sobre Mí</h3>
+            <div class="terminal">
+                <div><span class="prompt">zaid@debian:~$</span> <span class="command">cat about_me.txt</span></div>
+                <div class="output">
+                    Ingeniero en Sistemas Computacionales con una mentalidad creativa y pasión por el desarrollo de software.
+                    Me especializo en Python, Django y Flet, creando aplicaciones innovadoras y eficientes.
+                    Disfruto resolver problemas complejos y aprender nuevas tecnologías.
+                    Mi objetivo es desarrollar software que tenga un impacto positivo en la sociedad.
+                </div>
+            </div>
+        </section>
+        
+        <div class="ornament">❦</div>
+        
+        <section id="skills">
+            <h3><i class="fas fa-cogs"></i> Habilidades Técnicas</h3>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h4>Lenguajes de Programación</h4>
+                    <div class="skill-item">
+                        <div>Python</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>JavaScript</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>HTML/CSS</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>SQL</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 75%"></div></div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Frameworks & Librerías</h4>
+                    <div class="skill-item">
+                        <div>Django</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>Flet</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>React</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 70%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>Bootstrap</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Herramientas & Tecnologías</h4>
+                    <div class="skill-item">
+                        <div>Git</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>Linux (Debian)</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>Docker</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 75%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div>PostgreSQL</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="ornament">❦</div>
+        
+        <section id="experience">
+            <h3><i class="fas fa-briefcase"></i> Experiencia Profesional</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2022 - Presente</div>
+                    <h4>Desarrollador Full Stack</h4>
+                    <p>Empresa Tecnológica Innovadora</p>
+                    <ul>
+                        <li>Desarrollo de aplicaciones web con Django y Python</li>
+                        <li>Creación de interfaces de usuario con Flet para aplicaciones multiplataforma</li>
+                        <li>Implementación de APIs RESTful y servicios backend</li>
+                        <li>Colaboración en equipo usando metodologías ágiles</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2020 - 2022</div>
+                    <h4>Desarrollador Python</h4>
+                    <p>Startup de Desarrollo de Software</p>
+                    <ul>
+                        <li>Desarrollo de scripts de automatización con Python</li>
+                        <li>Creación de herramientas internas para optimizar procesos</li>
+                        <li>Mantenimiento y mejora de bases de datos</li>
+                        <li>Participación en el diseño de arquitectura de software</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <div class="ornament">❦</div>
+        
+        <section id="education">
+            <h3><i class="fas fa-graduation-cap"></i> Educación</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2016 - 2020</div>
+                    <h4>Ingeniería en Sistemas Computacionales</h4>
+                    <p>Instituto Tecnológico de Estudios Superiores</p>
+                    <p>Especialización en Desarrollo de Software</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Certificaciones</div>
+                    <h4>Python for Everybody</h4>
+                    <p>University of Michigan (Coursera)</p>
+                    
+                    <h4 style="margin-top: 15px;">Django for Beginners</h4>
+                    <p>Platzi</p>
+                    
+                    <h4 style="margin-top: 15px;">Linux Administration</h4>
+                    <p>Linux Foundation</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="ornament">❦</div>
+        
+        <section id="projects">
+            <h3><i class="fas fa-laptop-code"></i> Proyectos Destacados</h3>
+            <div class="terminal">
+                <div><span class="prompt">zaid@debian:~$</span> <span class="command">ls -la proyectos/</span></div>
+                <div class="output">
+                    <div><strong>Sistema de Gestión de Inventarios</strong> - Aplicación web desarrollada con Django y PostgreSQL para gestión de inventarios en tiempo real.</div>
+                    <div><strong>App de Tareas con Flet</strong> - Aplicación multiplataforma para gestión de tareas desarrollada con Python y Flet.</div>
+                    <div><strong>Plataforma de E-learning</strong> - Sistema educativo online con funcionalidades de videoconferencia y evaluaciones.</div>
+                    <div><strong>Herramienta de Análisis de Datos</strong> - Scripts en Python para procesamiento y visualización de datos.</div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="ornament">❦</div>
+        
+        <section id="interests">
+            <h3><i class="fas fa-heart"></i> Intereses</h3>
+            <div class="terminal">
+                <div><span class="prompt">zaid@debian:~$</span> <span class="command">cat intereses.txt</span></div>
+                <div class="output">
+                    <div>• Desarrollo de software creativo e innovador</div>
+                    <div>• Python y su ecosistema (Django, Flet, Pandas, etc.)</div>
+                    <div>• Tecnologías open source y Linux (especialmente Debian)</div>
+                    <div>• Automatización de procesos y scripts</div>
+                    <div>• Aplicaciones multiplataforma</div>
+                    <div>• Inteligencia Artificial y Machine Learning</div>
+                    <div>• Ciberseguridad y ethical hacking</div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="ornament">❦</div>
+        
+        <div class="download-section">
+            <a href="#" class="download-btn">
+                <i class="fas fa-download"></i> Descargar CV en PDF
+            </a>
+        </div>
+        
+        <footer>
+            <h3>Contacto</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>zaid.gonzalez@email.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+52 123 456 7890</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/zaidgonzalez</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/zaidgonzalez</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Simulación de terminal para efectos interactivos
+        document.addEventListener('DOMContentLoaded', function() {
+            const terminals = document.querySelectorAll('.terminal');
+            
+            terminals.forEach(terminal => {
+                const commands = terminal.querySelectorAll('.command');
+                
+                commands.forEach(command => {
+                    const originalText = command.textContent;
+                    command.textContent = '';
+                    
+                    let i = 0;
+                    const typeWriter = () => {
+                        if (i < originalText.length) {
+                            command.textContent += originalText.charAt(i);
+                            i++;
+                            setTimeout(typeWriter, 50);
+                        }
+                    };
+                    
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                setTimeout(typeWriter, 500);
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    });
+                    
+                    observer.observe(command);
+                });
+            });
+            
+            // Efecto para el botón de descarga
+            const downloadBtn = document.querySelector('.download-btn');
+            downloadBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('En un CV real, aquí se descargaría el archivo PDF. Por ahora es solo una demostración.');
+            });
+            
+            // Animación de barras de habilidades
+            const skillLevels = document.querySelectorAll('.skill-level');
+            const skillObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.width = entry.target.style.width;
+                        skillObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            skillLevels.forEach(skill => {
+                const targetWidth = skill.style.width;
+                skill.style.width = '0';
+                setTimeout(() => {
+                    skill.style.width = targetWidth;
+                }, 100);
+                skillObserver.observe(skill);
+            });
+        });
+    </script>
+</body>
+</html>
